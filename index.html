@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b4fd6">
+  <title>Chi l'ha detto?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Applica subito il tema salvato (o quello di sistema) per evitare lampi di colore
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <h1 class="brand">Chi l'ha detto?</h1>
+      <button id="theme-toggle" class="icon-btn ripple" aria-label="Cambia tema chiaro/scuro">
+        <svg class="i-moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.5 5.5 0 0 1 13.4 3.1C13 3 12.5 3 12 3z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- Schermata iniziale -->
+      <section id="screen-start" class="screen active">
+        <div class="hero">
+          <div class="hero-mark" aria-hidden="true">“</div>
+          <h2>Chi l'ha detto?</h2>
+          <p>Ti mostriamo una citazione, tu indovini chi l'ha pronunciata. Dieci domande, quattro opzioni ciascuna. Niente risposte giuste o sbagliate finché non finisci.</p>
+        </div>
+        <p id="load-error" class="error" role="alert" hidden></p>
+        <button id="btn-start" class="btn filled ripple" disabled>Inizia Quiz</button>
+      </section>
+
+      <!-- Schermata quiz -->
+      <section id="screen-quiz" class="screen">
+        <div class="progress-wrap">
+          <span id="progress-label">Domanda 1 di 10</span>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="quiz-body">
+          <blockquote id="quote" class="quote-card"></blockquote>
+          <div id="options" class="options" role="group" aria-label="Scegli l'autore"></div>
+        </div>
+      </section>
+
+      <!-- Schermata finale -->
+      <section id="screen-result" class="screen">
+        <div class="result-card">
+          <p class="result-label">Il tuo punteggio</p>
+          <p id="score" class="score">0 / 10</p>
+          <p id="result-msg" class="result-msg"></p>
+        </div>
+        <div class="actions">
+          <button id="btn-show" class="btn tonal ripple">Mostra risultati</button>
+          <button id="btn-again" class="btn filled ripple">Gioca ancora</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-text">
+    <p id="dialog-text"></p>
+    <form method="dialog"><button class="btn text ripple">Ok</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
