@@ -8,7 +8,10 @@
   const MESSAGGI_TROLL = [
     'se le cose non le sai studiale mica posso dirti tutto io',
     'ehhhh .... volevi',
-    'onestamente nemmeno io so quali sono corrette'
+    'onestamente nemmeno io so quali sono corrette',
+    'il dottor farò direbbe che sei un debole, combatti per sapere le cose'
+  ];
+
   ];
 
   const $ = (s) => document.querySelector(s);
