@@ -8,10 +8,11 @@
   const MESSAGGI_TROLL = [
     'se le cose non le sai studiale mica posso dirti tutto io',
     'ehhhh .... volevi',
-    'onestamente nemmeno io so quali sono corrette'
+    'onestamente nemmeno io so quali sono corrette',
+    'il dottor farò direbbe che sei un debole a cercare risposte facili'
   ];
 
-  ];
+  
 
   const $ = (s) => document.querySelector(s);
   const screens = { start: $('#screen-start'), quiz: $('#screen-quiz'), result: $('#screen-result') };
